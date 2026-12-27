@@ -638,9 +638,9 @@ document.addEventListener("DOMContentLoaded", () => {
         <a href="${SQUARE_BOOKING_URL}" target="_blank" rel="noopener" class="btn btn-charcoal">
           Reserve via Square ↗
         </a>
-        <a href="/${item.slug}" class="btn btn-outline">
-          Dedicated Treatment Page (/${item.slug})
-        </a>
+        <button type="button" class="btn btn-outline" data-open-inquiry="${item.name}">
+          Ask a question about this treatment
+        </button>
       </div>
 
       <div style="padding:14px; border-radius:12px; background:var(--stone); font-size:12px; color:var(--ink-muted); line-height:1.55;">
@@ -652,7 +652,75 @@ document.addEventListener("DOMContentLoaded", () => {
     backdrop.classList.add("open");
   }
 
-  function openInquiryDrawer() {
+  function openWayfindingDrawer() {
+    if (!drawerBody) return;
+    if (drawerTitleTag) drawerTitleTag.textContent = "SUITE 760 · ARRIVAL & PARKING";
+
+    drawerBody.innerHTML = `
+      <span class="sec-tag" style="margin-bottom:12px;">SOUTHCENTRE EXECUTIVE TOWER</span>
+      <h2 style="font-size:30px; margin-bottom:10px;">Parking &amp; After-6 PM Entry</h2>
+      <p style="font-size:14px; color:var(--ink-muted); margin:0 0 16px;">
+        11012 Macleod Trail SE, Floor 7, Suite 760 (inside District Studios — steps from Southcentre Mall &amp; Anderson LRT).
+      </p>
+
+      <svg class="wayfinding-mini-map" viewBox="0 0 440 210" role="img" aria-label="Wayfinding map for 11012 Macleod Trail SE Suite 760">
+        <line x1="0" y1="52" x2="440" y2="52" stroke="rgba(250,249,246,0.06)" stroke-width="1"/>
+        <line x1="0" y1="105" x2="440" y2="105" stroke="rgba(250,249,246,0.06)" stroke-width="1"/>
+        <line x1="0" y1="158" x2="440" y2="158" stroke="rgba(250,249,246,0.06)" stroke-width="1"/>
+        <rect x="156" y="0" width="22" height="210" fill="rgba(234,219,197,0.13)"/>
+        <line x1="167" y1="0" x2="167" y2="210" stroke="rgba(234,219,197,0.48)" stroke-width="1.2" stroke-dasharray="5 5"/>
+        <text x="147" y="190" fill="rgba(234,219,197,0.72)" font-family="monospace" font-size="8.5" transform="rotate(-90 147 190)">MACLEOD TRAIL SE</text>
+
+        <rect x="0" y="162" width="440" height="11" fill="rgba(250,249,246,0.07)"/>
+        <text x="16" y="189" fill="rgba(250,249,246,0.52)" font-family="monospace" font-size="8.5">ANDERSON RD SE · ANDERSON LRT</text>
+
+        <rect x="22" y="38" width="110" height="92" fill="rgba(250,249,246,0.04)" stroke="rgba(250,249,246,0.16)" stroke-width="1"/>
+        <text x="36" y="82" fill="rgba(250,249,246,0.5)" font-family="monospace" font-size="8.5">SOUTHCENTRE</text>
+        <text x="36" y="95" fill="rgba(250,249,246,0.5)" font-family="monospace" font-size="8.5">MALL</text>
+
+        <rect x="206" y="28" width="144" height="28" fill="rgba(234,219,197,0.09)" stroke="rgba(234,219,197,0.38)" stroke-dasharray="3 3"/>
+        <text x="218" y="45" fill="#EADBC5" font-family="monospace" font-size="8">P · FREE NORTH VISITOR LOT</text>
+
+        <rect x="326" y="62" width="40" height="76" fill="rgba(234,219,197,0.09)" stroke="rgba(234,219,197,0.38)" stroke-dasharray="3 3"/>
+        <text x="342" y="124" fill="#EADBC5" font-family="monospace" font-size="8" transform="rotate(-90 342 124)">P · EAST LOT</text>
+
+        <rect x="206" y="62" width="112" height="76" fill="rgba(234,219,197,0.17)" stroke="#EADBC5" stroke-width="1.4"/>
+        <circle cx="262" cy="88" r="10" fill="none" stroke="#EADBC5" stroke-width="1.4" class="wf-pulse"/>
+        <circle cx="262" cy="88" r="4.5" fill="#FAF9F6"/>
+        <text x="218" y="114" fill="#FAF9F6" font-family="monospace" font-size="8.5" font-weight="700">SUITE 760 · FL 7</text>
+        <text x="218" y="126" fill="#EADBC5" font-family="monospace" font-size="7.5">11012 MACLEOD TRL</text>
+      </svg>
+
+      <div style="display:grid; gap:10px; margin-bottom:22px;">
+        <div style="padding:12px 14px; border-radius:11px; background:var(--stone); font-size:13.5px;">
+          <strong style="display:block; margin-bottom:2px;">01 · Complimentary Surface Parking</strong>
+          <span style="color:var(--ink-muted);">Park free in the North or East surface visitor lots surrounding Southcentre Executive Tower.</span>
+        </div>
+        <div style="padding:12px 14px; border-radius:11px; background:var(--champagne-soft); border:1px solid var(--champagne-border); font-size:13.5px;">
+          <strong style="display:block; margin-bottom:2px;">02 · After 6:00 PM &amp; Sunday Intercom</strong>
+          <span style="color:var(--ink-muted);">Tower exterior doors lock at 6 PM and on Sundays. Dial <strong>District Studios / Suite 760</strong> on the main entrance vestibule intercom for instant buzz-in.</span>
+        </div>
+        <div style="padding:12px 14px; border-radius:11px; background:var(--stone); font-size:13.5px;">
+          <strong style="display:block; margin-bottom:2px;">03 · 7th Floor Elevators</strong>
+          <span style="color:var(--ink-muted);">Take the central lobby elevators to <strong>Floor 7</strong> and follow signage to District Studios, Suite 760.</span>
+        </div>
+      </div>
+
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+        <a href="https://maps.google.com/?q=11012+Macleod+Trail+SE+Suite+760+Calgary+AB+T2J+6A5" target="_blank" rel="noopener" class="btn btn-charcoal">
+          Google Maps ↗
+        </a>
+        <a href="tel:+15878909697" class="btn btn-outline">
+          Call (587) 890-9697
+        </a>
+      </div>
+    `;
+
+    drawer.classList.add("open");
+    backdrop.classList.add("open");
+  }
+
+  function openInquiryDrawer(prefillTopic = "") {
     if (!drawerBody) return;
     if (drawerTitleTag) drawerTitleTag.textContent = "SUITE 760 · CONCIERGE DESK";
 
@@ -678,7 +746,7 @@ document.addEventListener("DOMContentLoaded", () => {
         </div>
         <div>
           <label style="display:block; font-size:12px; font-weight:600; margin-bottom:5px;">How may we help? *</label>
-          <textarea rows="3" required style="width:100%; padding:11px 13px; border-radius:9px; border:1px solid var(--line-strong); background:var(--pearl);"></textarea>
+          <textarea rows="3" required style="width:100%; padding:11px 13px; border-radius:9px; border:1px solid var(--line-strong); background:var(--pearl);">${prefillTopic && prefillTopic !== "1" ? `Hi DermaMethod team, I have a question regarding ${prefillTopic}: ` : ""}</textarea>
         </div>
         <label style="display:flex; gap:9px; align-items:flex-start; font-size:11.5px; color:var(--ink-muted);">
           <input type="checkbox" style="margin-top:3px;" />
@@ -714,6 +782,11 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   document.body.addEventListener("click", (e) => {
+    const openWf = e.target.closest("[data-open-wayfinding]");
+    if (openWf) {
+      openWayfindingDrawer();
+      return;
+    }
     const openTx = e.target.closest("[data-open-id]");
     if (openTx) {
       openProtocolDrawer(openTx.getAttribute("data-open-id"));
@@ -721,7 +794,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
     const openAsk = e.target.closest("[data-open-inquiry]");
     if (openAsk) {
-      openInquiryDrawer();
+      openInquiryDrawer(openAsk.getAttribute("data-open-inquiry") || "");
     }
   });
 
@@ -740,7 +813,13 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   const pitchBtn = document.getElementById("pitchToggle");
+  const pitchParam = new URLSearchParams(window.location.search).get("pitch");
   if (pitchBtn) {
+    if (pitchParam === "1" || pitchParam === "true") {
+      document.body.classList.add("pitch-enabled", "pitch-active");
+      const lbl = pitchBtn.querySelector(".pitch-label");
+      if (lbl) lbl.textContent = "Pitch Notes: ON";
+    }
     pitchBtn.addEventListener("click", () => {
       const on = document.body.classList.toggle("pitch-active");
       pitchBtn.querySelector(".pitch-label").textContent = on ? "Pitch Notes: ON" : "Pitch Notes: OFF";

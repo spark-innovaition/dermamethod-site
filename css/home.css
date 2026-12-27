@@ -626,7 +626,8 @@
 
 .step-photo-wrap {
   position: relative;
-  height: 340px;
+  aspect-ratio: 4 / 3;
+  height: auto;
   border-radius: 18px;
   overflow: hidden;
   background: var(--stone);
@@ -1180,4 +1181,65 @@
 
 .faq-row[open] .faq-body {
   animation: faqSlideDown 260ms var(--ease) both;
+}
+/* v12 Mobile Hero Height Trim & Wayfinding Map Drawer Styles */
+.wayfinding-mini-map {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 12px;
+  background: #1C1F1E;
+  border: 1px solid var(--champagne-border);
+  margin-bottom: 16px;
+}
+
+@keyframes mapPulseRing {
+  0% { r: 7; opacity: 0.95; }
+  100% { r: 24; opacity: 0; }
+}
+
+.wf-pulse {
+  animation: mapPulseRing 2.2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+@media (max-width: 680px) {
+  .hero-wrap {
+    padding: 8px 0 24px;
+  }
+  .hero-card {
+    padding: 22px 18px;
+    gap: 18px;
+    border-radius: 18px;
+  }
+  .hero-left {
+    gap: 18px;
+  }
+  .hero-left h1 {
+    font-size: clamp(34px, 9.2vw, 44px);
+    margin: 10px 0 10px;
+  }
+  .hero-sub {
+    font-size: 14px;
+    margin-bottom: 14px;
+  }
+  .finder-card {
+    padding: 15px 15px;
+  }
+  .hero-clinician-dock {
+    grid-template-columns: 1fr 1fr;
+    width: 100%;
+    gap: 8px;
+  }
+  .hc-pill-card {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 10px 12px;
+    gap: 6px;
+  }
+  .hc-pill-card span {
+    display: none;
+  }
+  .hc-pill-card.is-synced {
+    transform: none;
+  }
 }

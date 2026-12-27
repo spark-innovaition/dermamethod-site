@@ -609,7 +609,7 @@ body.pitch-active .pitch-note {
   bottom: 18px;
   left: 18px;
   z-index: 95;
-  display: inline-flex;
+  display: none;
   align-items: center;
   gap: 8px;
   padding: 8px 14px;
@@ -906,4 +906,53 @@ html.js-ready .reveal:not(.is-visible) .hl-champagne::before {
 
 .d-line:hover {
   transform: translateX(3px);
+}
+/* v12: Gate Pitch Pill Behind ?pitch=1 & Styled Governance Subpages */
+body.pitch-enabled .pitch-pill {
+  display: inline-flex;
+}
+
+.legal-hero {
+  padding: 56px 0 36px;
+  border-bottom: 1px solid var(--line);
+}
+
+.legal-body {
+  padding: 44px 0 96px;
+}
+
+.legal-card {
+  background: var(--pure);
+  border: 1px solid var(--line);
+  border-radius: var(--r-card);
+  padding: 42px 46px;
+  max-width: 880px;
+  box-shadow: var(--shadow-soft);
+}
+
+.legal-card h2 {
+  font-size: 22px;
+  margin: 28px 0 10px;
+}
+
+.legal-card h2:first-child {
+  margin-top: 0;
+}
+
+.legal-card p,
+.legal-card li {
+  font-size: 15px;
+  color: var(--ink-muted);
+  line-height: 1.68;
+}
+
+.legal-card ul {
+  padding-left: 20px;
+  margin: 8px 0 16px;
+}
+
+@media (max-width: 640px) {
+  .legal-card {
+    padding: 26px 22px;
+  }
 }

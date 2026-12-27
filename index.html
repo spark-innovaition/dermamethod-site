@@ -9,6 +9,19 @@
     content="Physician-led aesthetic medicine by Dr. Susan Mankaeva, MD and advanced clinical skin care by Violeta at Southcentre Executive Tower (Suite 760, 11012 Macleod Trail SE, Calgary). Open until 9 PM."
   />
 
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="DermaMethod Skin Clinic" />
+  <meta property="og:locale" content="en_CA" />
+  <meta property="og:title" content="DermaMethod Skin Clinic | Dr. Susan Mankaeva, MD &amp; Violeta · Calgary SE" />
+  <meta property="og:description" content="Right method. Natural harmony. Physician-led injectables &amp; corrective dermatological skin care at Southcentre Executive Tower (Suite 760, Calgary). Open evenings til 9 PM." />
+  <meta property="og:image" content="/images/brand/og-preview.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="DermaMethod Skin Clinic | Dr. Susan Mankaeva, MD &amp; Violeta" />
+  <meta name="twitter:description" content="Physician-led injectables &amp; corrective clinical skin care at Suite 760, Southcentre Executive Tower, Calgary." />
+  <meta name="twitter:image" content="/images/brand/og-preview.png" />
+
   <link
     rel="icon"
     type="image/svg+xml"
@@ -56,10 +69,10 @@
 
       <a href="/" class="brand-lockup" aria-label="DermaMethod Skin Clinic Home">
         <img
-          src="/images/brand/dermamethod-logo.png"
+          src="/images/brand/dermamethod-logo.webp"
           alt="DermaMethod"
           class="brand-logo-img"
-          onerror="this.style.display='none'"
+          onerror="if(!this.dataset.png){this.dataset.png='1';this.src='/images/brand/dermamethod-logo.png';}else{this.style.display='none';}"
         />
         <span class="brand-text-stack">
           <span class="brand-serif-title">DERMAMETHOD</span>
@@ -390,7 +403,7 @@
               <span class="hl-champagne">never rushed.</span>
             </h2>
           </div>
-          <a href="#suite" class="btn btn-outline">Suite 760 arrival guide ↗</a>
+          <button type="button" class="btn btn-outline" data-open-wayfinding="1">Parking &amp; intercom guide ↗</button>
         </div>
 
         <div class="three-cards-grid reveal">
@@ -437,10 +450,10 @@
                 <span>HYDRATION DEMO</span>
               </div>
               <img
-                src="/images/clinic/demo-before-after-hydration.jpg"
+                src="/images/clinic/demo-before-after-hydration.webp"
                 alt="Clinical skin barrier hydration comparison"
                 loading="lazy"
-                onerror="this.src='https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?auto=format&fit=crop&w=900&q=85'"
+                onerror="if(!this.dataset.jpg){this.dataset.jpg='1';this.src='/images/clinic/demo-before-after-hydration.jpg';}else{this.src='https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?auto=format&fit=crop&w=900&q=85';}"
               />
             </div>
             <h3>Dry-climate barrier resilience</h3>
@@ -499,8 +512,11 @@
               >
                 Google Maps ↗
               </a>
+              <button type="button" class="btn btn-champagne" data-open-wayfinding="1">
+                Parking &amp; Intercom
+              </button>
               <button type="button" class="btn btn-outline" data-open-inquiry="1">
-                Request callback
+                Callback
               </button>
             </div>
           </div>
@@ -728,6 +744,9 @@
             <a href="/treatments/?cat=facials" class="d-line"><span>9 Clinical Facials</span><span class="d-dots"></span><span class="d-code">$120+</span></a>
 
             <span class="d-group-label" style="margin-top:18px;">Arrival &amp; Desk</span>
+            <button type="button" data-open-wayfinding="1" class="d-line" style="width:100%; background:none; border:none; padding:0; cursor:pointer; text-align:left;">
+              <span>Parking &amp; Intercom</span><span class="d-dots"></span><span class="d-code">MAP</span>
+            </button>
             <a href="tel:+15878909697" class="d-line"><span>(587) 890-9697</span><span class="d-dots"></span><span class="d-code">CALL</span></a>
             <button type="button" data-open-inquiry="1" class="d-line" style="width:100%; background:none; border:none; padding:0; cursor:pointer; text-align:left;">
               <span>Concierge Callback</span><span class="d-dots"></span><span class="d-code">ASK</span>
