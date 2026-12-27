@@ -1032,3 +1032,73 @@ body.pitch-enabled .pitch-pill {
   font-size: 11px;
   color: var(--champagne-hl);
 }
+/* v15: Minimalist Pearl & Champagne Social Links (Footer, Suite Card & Mobile Drawer) */
+.footer-socials {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.social-pill-dark {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: var(--r-pill);
+  background: rgba(250, 249, 246, 0.055);
+  border: 1px solid rgba(234, 219, 197, 0.22);
+  color: rgba(250, 249, 246, 0.86);
+  font-size: 12.5px;
+  font-weight: 500;
+  transition: transform var(--speed), background var(--speed), border-color var(--speed), color var(--speed);
+}
+
+.social-pill-dark:hover {
+  transform: translateY(-1px);
+  background: rgba(234, 219, 197, 0.14);
+  border-color: var(--champagne-hl);
+  color: var(--pearl);
+}
+
+.social-pill-dark svg,
+.social-pill-light svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+
+.social-pill-dark .social-handle {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--champagne-hl);
+}
+
+.mobile-menu-socials {
+  display: flex;
+  gap: 10px;
+  padding-top: 10px;
+  margin-top: 4px;
+  border-top: 1px solid var(--line);
+}
+
+.social-pill-light {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 13px;
+  border-radius: var(--r-pill);
+  background: var(--stone);
+  border: 1px solid var(--stone-border);
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 600;
+  transition: background var(--speed), border-color var(--speed), transform var(--speed);
+}
+
+.social-pill-light:hover {
+  transform: translateY(-1px);
+  background: var(--champagne-soft);
+  border-color: var(--champagne-border);
+}
