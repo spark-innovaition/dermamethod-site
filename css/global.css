@@ -272,7 +272,7 @@ h1, h2, h3, h4 {
   display: grid;
   grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  min-height: 76px;
+  min-height: 84px;
   gap: 20px;
 }
 
@@ -294,20 +294,21 @@ h1, h2, h3, h4 {
   color: var(--ink);
 }
 
-/* Distinct DermaMethod Brand Lockup */
+/* Distinct DermaMethod Brand Lockup (Scaled Up & Trimmed Internal Canvas Padding) */
 .brand-lockup {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
   text-align: center;
 }
 
 .brand-logo-img {
-  height: 36px;
-  width: auto;
+  height: 76px;
+  width: 76px;
   object-fit: contain;
   mix-blend-mode: multiply;
-  border-radius: 4px;
+  margin: -16px -10px -16px -6px;
+  flex-shrink: 0;
 }
 
 .brand-text-stack {
@@ -318,22 +319,22 @@ h1, h2, h3, h4 {
 
 .brand-serif-title {
   font-family: var(--serif);
-  font-size: 22px;
+  font-size: 26px;
   font-weight: 600;
-  letter-spacing: 0.18em;
-  padding-left: 0.18em;
+  letter-spacing: 0.19em;
+  padding-left: 0.19em;
   line-height: 1;
   color: var(--ink);
 }
 
 .brand-sub-tag {
   font-family: var(--mono);
-  font-size: 8.5px;
-  letter-spacing: 0.24em;
-  padding-left: 0.24em;
+  font-size: 9.5px;
+  letter-spacing: 0.25em;
+  padding-left: 0.25em;
   text-transform: uppercase;
   color: var(--bronze);
-  margin-top: 3px;
+  margin-top: 4px;
 }
 
 .header-right {
@@ -664,6 +665,17 @@ body.pitch-active .pitch-dot {
 @media (max-width: 640px) {
   .container {
     width: calc(100% - 28px);
+  }
+  .brand-logo-img {
+    height: 58px;
+    width: 58px;
+    margin: -12px -8px -12px -6px;
+  }
+  .brand-serif-title {
+    font-size: 20px;
+  }
+  .brand-sub-tag {
+    font-size: 8px;
   }
   .dossier-cols {
     grid-template-columns: 1fr;
