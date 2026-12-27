@@ -373,13 +373,15 @@ document.addEventListener("DOMContentLoaded", () => {
     }, { passive: true });
   }
 
-  document.querySelectorAll(".spotlight-charcoal, .concierge-footer").forEach((band) => {
-    band.addEventListener("mousemove", (e) => {
-      const bounds = band.getBoundingClientRect();
-      band.style.setProperty("--mx", `${e.clientX - bounds.left}px`);
-      band.style.setProperty("--my", `${e.clientY - bounds.top}px`);
+  if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    document.querySelectorAll(".spotlight-charcoal, .concierge-footer").forEach((band) => {
+      band.addEventListener("mousemove", (e) => {
+        const bounds = band.getBoundingClientRect();
+        band.style.setProperty("--mx", `${e.clientX - bounds.left}px`);
+        band.style.setProperty("--my", `${e.clientY - bounds.top}px`);
+      });
     });
-  });
+  }
 
   function updateCalgaryStatus() {
     const statusText = document.getElementById("headerStatusText");
@@ -674,6 +676,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     drawer.classList.add("open");
     backdrop.classList.add("open");
+    document.body.style.overflow = "hidden";
   }
 
   function openWayfindingDrawer() {
@@ -730,7 +733,7 @@ document.addEventListener("DOMContentLoaded", () => {
         </div>
       </div>
 
-      <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+      <div class="drawer-form-2col">
         <a href="https://maps.google.com/?q=11012+Macleod+Trail+SE+Suite+760+Calgary+AB+T2J+6A5" target="_blank" rel="noopener" class="btn btn-charcoal">
           Google Maps ↗
         </a>
@@ -742,6 +745,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     drawer.classList.add("open");
     backdrop.classList.add("open");
+    document.body.style.overflow = "hidden";
   }
 
   function openInquiryDrawer(prefillTopic = "") {
@@ -797,12 +801,14 @@ document.addEventListener("DOMContentLoaded", () => {
 
     drawer.classList.add("open");
     backdrop.classList.add("open");
+    document.body.style.overflow = "hidden";
   }
 
   function closeDrawer() {
     if (!drawer) return;
     drawer.classList.remove("open");
     backdrop.classList.remove("open");
+    document.body.style.overflow = "";
   }
 
   document.body.addEventListener("click", (e) => {
@@ -833,6 +839,12 @@ document.addEventListener("DOMContentLoaded", () => {
     mobileBtn.addEventListener("click", () => {
       const open = mobileMenu.classList.toggle("open");
       mobileBtn.textContent = open ? "Close" : "Menu";
+    });
+    mobileMenu.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        mobileMenu.classList.remove("open");
+        mobileBtn.textContent = "Menu";
+      });
     });
   }
 
