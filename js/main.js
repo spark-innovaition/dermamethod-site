@@ -416,6 +416,30 @@ document.addEventListener("DOMContentLoaded", () => {
   }
   updateCalgaryStatus();
 
+  /* 1B. Active Section Scrollspy for Homepage Navbar */
+  const spyLinks = document.querySelectorAll('.nav-minimal a[href^="/#"]');
+  const spySections = Array.from(spyLinks)
+    .map((link) => {
+      const id = link.getAttribute("href").slice(2);
+      const sec = document.getElementById(id);
+      return sec ? { link, sec } : null;
+    })
+    .filter(Boolean);
+
+  if (spySections.length) {
+    window.addEventListener("scroll", () => {
+      const y = window.scrollY + 180;
+      let current = null;
+      spySections.forEach((item) => {
+        if (y >= item.sec.offsetTop) current = item;
+      });
+      spySections.forEach((item) => {
+        item.link.classList.toggle("active", item === current);
+      });
+    }, { passive: true });
+  }
+
+
   /* 2. Progressive Scroll Reveal */
   document.documentElement.classList.add("js-ready");
   const reveals = document.querySelectorAll(".reveal");

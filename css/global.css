@@ -50,7 +50,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 92px;
+  scroll-padding-top: 112px;
 }
 
 body {
@@ -256,10 +256,10 @@ h1, h2, h3, h4 {
   position: sticky;
   top: 0;
   z-index: 80;
-  background: rgba(250, 249, 246, 0.92);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border-bottom: 1px solid transparent;
+  background: rgba(250, 249, 246, 0.93);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border-bottom: 1px solid rgba(28, 31, 30, 0.06);
   transition: border-color var(--speed), box-shadow var(--speed);
 }
 
@@ -279,7 +279,7 @@ h1, h2, h3, h4 {
 .nav-minimal {
   display: flex;
   align-items: center;
-  gap: 26px;
+  gap: 22px;
 }
 
 .nav-minimal a {
@@ -306,6 +306,8 @@ h1, h2, h3, h4 {
   height: 36px;
   width: auto;
   object-fit: contain;
+  mix-blend-mode: multiply;
+  border-radius: 4px;
 }
 
 .brand-text-stack {
@@ -955,4 +957,66 @@ body.pitch-enabled .pitch-pill {
   .legal-card {
     padding: 26px 22px;
   }
+}
+/* v13: Powered by Innovaition Architectural Footer Bar */
+.footer-bottom-bar {
+  margin-top: 44px;
+  padding-top: 22px;
+  border-top: 1px solid rgba(250, 249, 246, 0.10);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.footer-bottom-bar .footer-legal-mini {
+  max-width: 680px;
+  margin: 0;
+}
+
+.innovaition-credit {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 15px;
+  border-radius: var(--r-pill);
+  background: rgba(250, 249, 246, 0.045);
+  border: 1px solid rgba(234, 219, 197, 0.22);
+  font-size: 12px;
+  color: rgba(250, 249, 246, 0.76);
+  white-space: nowrap;
+  transition: transform var(--speed), border-color var(--speed), background var(--speed), color var(--speed);
+}
+
+.innovaition-credit:hover {
+  transform: translateY(-1px);
+  background: rgba(234, 219, 197, 0.11);
+  border-color: var(--champagne-hl);
+  color: var(--pearl);
+}
+
+.innovaition-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--champagne-hl);
+  box-shadow: 0 0 8px rgba(234, 219, 197, 0.65);
+}
+
+.innovaition-word {
+  font-weight: 600;
+  color: var(--pearl);
+  letter-spacing: -0.01em;
+}
+
+.innovaition-word em {
+  font-style: normal;
+  color: var(--champagne-hl);
+}
+
+.innovaition-arrow {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--champagne-hl);
 }
