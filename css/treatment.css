@@ -1,0 +1,189 @@
+/* ==========================================================================
+   3. INDIVIDUAL TREATMENT SEO PAGES (Shared by all 19 /treatments/.../ pages)
+   ========================================================================== */
+
+.treatment-hero {
+  padding: 64px 0 56px;
+  background: var(--parchment);
+  border-bottom: 1px solid var(--hairline);
+}
+
+.treatment-hero--physician {
+  background: var(--noir);
+  color: var(--ivory);
+  border-bottom-color: var(--hairline-dark);
+}
+
+.treatment-hero--physician .eyebrow {
+  color: var(--champagne);
+}
+
+.treatment-hero--physician .treatment-lead {
+  color: rgba(250, 248, 244, 0.76);
+}
+
+.treatment-hero-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 0.75fr;
+  gap: 48px;
+  align-items: start;
+}
+
+.treatment-hero h1 {
+  font-size: clamp(38px, 4.5vw, 56px);
+  line-height: 1.05;
+  margin-bottom: 18px;
+}
+
+.treatment-lead {
+  font-size: 16.5px;
+  color: var(--ink-body);
+  max-width: 640px;
+  margin: 0 0 28px;
+}
+
+.spec-card {
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--hairline-strong);
+  padding: 28px;
+}
+
+.spec-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--hairline);
+  font-size: 13.5px;
+}
+
+.spec-row:last-of-type {
+  border-bottom: none;
+  margin-bottom: 18px;
+}
+
+.spec-row span {
+  color: var(--ink-muted);
+}
+
+.treatment-body {
+  padding: 76px 0;
+}
+
+.treatment-layout {
+  display: grid;
+  grid-template-columns: 1.4fr 0.6fr;
+  gap: 56px;
+  align-items: start;
+}
+
+.content-block {
+  margin-bottom: 48px;
+  padding-bottom: 40px;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.content-block:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+.content-block h2 {
+  font-size: 34px;
+  margin-bottom: 16px;
+}
+
+.content-block p,
+.content-block li {
+  color: var(--ink-body);
+}
+
+.protocol-steps {
+  display: grid;
+  gap: 14px;
+  margin-top: 20px;
+}
+
+.step-item {
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  gap: 16px;
+  padding: 22px;
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+}
+
+.step-num {
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--bronze);
+}
+
+.care-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.care-card {
+  background: var(--parchment);
+  border: 1px solid var(--hairline);
+  padding: 26px;
+}
+
+.faq-list {
+  display: grid;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.faq-item {
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  padding: 0 22px;
+}
+
+.faq-item summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 18px 0;
+  font-weight: 600;
+  font-size: 14.5px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-answer {
+  padding: 14px 0 18px;
+  font-size: 14px;
+  color: var(--ink-body);
+  border-top: 1px solid var(--hairline);
+}
+
+.booking-sidebar {
+  position: sticky;
+  top: 104px;
+  background: var(--surface);
+  border: 1px solid var(--hairline-strong);
+  padding: 30px;
+}
+
+@media (max-width: 960px) {
+  .treatment-hero-grid,
+  .treatment-layout,
+  .care-grid {
+    grid-template-columns: 1fr;
+  }
+  .booking-sidebar {
+    position: static;
+  }
+}

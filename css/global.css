@@ -1,0 +1,909 @@
+/* ==========================================================================
+   DERMAMETHOD SKIN CLINIC — BESPOKE PEARL & CHAMPAGNE DESIGN SYSTEM (v10)
+   Custom-engineered for Dr. Susan Mankaeva, MD & Violeta · Suite 760 Calgary
+   ========================================================================== */
+:root {
+  /* Light Pearl & Alabaster Canvas */
+  --pearl: #FAF9F6;
+  --pure: #FFFFFF;
+  --stone: #F3EFE9;
+  --stone-border: #E5DEC9;
+
+  /* Luminous Champagne & Brushed Bronze */
+  --champagne-hl: #EADBC5;
+  --champagne-soft: #F2E8D9;
+  --champagne-border: #D5BE9C;
+  --bronze: #8C6B43;
+  --emerald-dot: #2E8B57;
+
+  /* Soft Clinical Charcoal */
+  --charcoal: #222524;
+  --charcoal-elevated: #2B2F2D;
+  --ink: #1C1F1E;
+  --ink-muted: #5C615E;
+  --ink-soft: #858A87;
+
+  /* Hairlines & Geometry */
+  --line: rgba(28, 31, 30, 0.09);
+  --line-strong: rgba(28, 31, 30, 0.16);
+  --line-dark: rgba(250, 249, 246, 0.12);
+
+  --serif: 'Cormorant Garamond', Georgia, serif;
+  --sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  --max-w: 1320px;
+  --r-card: 20px;
+  --r-md: 14px;
+  --r-sm: 9px;
+  --r-pill: 999px;
+
+  --shadow-soft: 0 14px 40px rgba(28, 31, 30, 0.055);
+  --shadow-float: 0 24px 64px rgba(28, 31, 30, 0.13);
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --speed: 260ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 92px;
+}
+
+body {
+  margin: 0;
+  background: var(--pearl);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 15.5px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+}
+
+.container {
+  width: min(var(--max-w), calc(100% - 48px));
+  margin-inline: auto;
+}
+
+/* Clean Minimal Display Typography + Editorial Serif Quotes */
+h1, h2, h3, h4 {
+  margin: 0;
+  font-family: var(--sans);
+  font-weight: 600;
+  letter-spacing: -0.032em;
+  line-height: 1.06;
+}
+
+.serif-quote {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 500;
+}
+
+.mono {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Soft Champagne Accent Highlight */
+.hl-champagne {
+  display: inline-block;
+  background: var(--champagne-hl);
+  color: var(--ink);
+  padding: 2px 14px 7px;
+  border-radius: 10px;
+  line-height: 1.05;
+  margin-top: 4px;
+}
+
+/* Minimal Section Index Pill */
+.sec-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 13px;
+  border-radius: var(--r-sm);
+  background: var(--stone);
+  border: 1px solid var(--stone-border);
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink);
+  margin-bottom: 18px;
+}
+
+.sec-tag::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--bronze);
+}
+
+.sec-tag--dark {
+  background: rgba(250, 249, 246, 0.08);
+  border-color: rgba(250, 249, 246, 0.15);
+  color: var(--pearl);
+}
+
+.sec-tag--dark::before {
+  background: var(--champagne-hl);
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 22px;
+  border-radius: 11px;
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  border: 1px solid transparent;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform var(--speed), background var(--speed), border-color var(--speed), color var(--speed);
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+}
+
+.btn-charcoal {
+  background: var(--charcoal);
+  color: var(--pearl);
+}
+
+.btn-charcoal:hover {
+  background: #313634;
+}
+
+.btn-champagne {
+  background: var(--champagne-hl);
+  color: var(--ink);
+  border-color: var(--champagne-border);
+}
+
+.btn-champagne:hover {
+  background: #E2CEB0;
+}
+
+.btn-white {
+  background: var(--pure);
+  color: var(--ink);
+  border-color: var(--line-strong);
+}
+
+.btn-white:hover {
+  background: var(--stone);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--ink);
+  border-color: var(--line-strong);
+}
+
+.btn-outline:hover {
+  background: var(--charcoal);
+  color: var(--pearl);
+  border-color: var(--charcoal);
+}
+
+.btn-outline-light {
+  background: transparent;
+  color: var(--pearl);
+  border-color: rgba(250, 249, 246, 0.26);
+}
+
+.btn-outline-light:hover {
+  border-color: var(--champagne-hl);
+  color: var(--champagne-hl);
+}
+
+.link-underlined {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+  padding-bottom: 3px;
+  border-bottom: 1.5px solid var(--ink);
+  background: none;
+  border-top: none;
+  border-left: none;
+  border-right: none;
+  cursor: pointer;
+  transition: opacity var(--speed);
+}
+
+.link-underlined:hover {
+  opacity: 0.68;
+}
+
+.link-underlined--light {
+  color: var(--pearl);
+  border-bottom-color: var(--champagne-hl);
+}
+
+/* ==========================================================================
+   BESPOKE DERMAMETHOD PEARL HEADER (Distinct Brand Identity, Not Halvie Clone)
+   ========================================================================== */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 80;
+  background: rgba(250, 249, 246, 0.92);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid transparent;
+  transition: border-color var(--speed), box-shadow var(--speed);
+}
+
+.site-header.is-scrolled {
+  border-bottom-color: var(--line);
+  box-shadow: 0 8px 28px rgba(28, 31, 30, 0.04);
+}
+
+.header-row {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  min-height: 76px;
+  gap: 20px;
+}
+
+.nav-minimal {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+}
+
+.nav-minimal a {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink-muted);
+  transition: color var(--speed);
+}
+
+.nav-minimal a:hover,
+.nav-minimal a.active {
+  color: var(--ink);
+}
+
+/* Distinct DermaMethod Brand Lockup */
+.brand-lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+}
+
+.brand-logo-img {
+  height: 36px;
+  width: auto;
+  object-fit: contain;
+}
+
+.brand-text-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.brand-serif-title {
+  font-family: var(--serif);
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  padding-left: 0.18em;
+  line-height: 1;
+  color: var(--ink);
+}
+
+.brand-sub-tag {
+  font-family: var(--mono);
+  font-size: 8.5px;
+  letter-spacing: 0.24em;
+  padding-left: 0.24em;
+  text-transform: uppercase;
+  color: var(--bronze);
+  margin-top: 3px;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+.status-pill-dashed {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: var(--r-pill);
+  border: 1px dashed var(--champagne-border);
+  background: rgba(234, 219, 197, 0.28);
+  font-family: var(--mono);
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--emerald-dot);
+}
+
+.status-dot.closed {
+  background: var(--bronze);
+}
+
+.menu-btn-mobile {
+  display: none;
+  background: var(--pure);
+  border: 1px solid var(--line-strong);
+  border-radius: 9px;
+  padding: 8px 13px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.mobile-menu {
+  display: none;
+  padding: 16px 24px 24px;
+  background: var(--pearl);
+  border-bottom: 1px solid var(--line);
+}
+
+.mobile-menu.open {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* ==========================================================================
+   SUITE 760 CONCIERGE DOSSIER FOOTER (Bespoke Clinical Luxury, No Barcode)
+   ========================================================================== */
+.concierge-footer {
+  background: var(--charcoal);
+  color: var(--pearl);
+  padding: 84px 0 54px;
+}
+
+.footer-split {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 56px;
+  align-items: end;
+}
+
+.footer-left-headline {
+  font-size: clamp(42px, 4.8vw, 64px);
+  color: var(--pearl);
+  margin-bottom: 26px;
+}
+
+.footer-brand-monument {
+  font-family: var(--serif);
+  font-size: clamp(36px, 5.2vw, 72px);
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  line-height: 1;
+  color: var(--champagne-hl);
+  margin: 52px 0 18px;
+  user-select: none;
+}
+
+.footer-legal-mini {
+  font-size: 12px;
+  line-height: 1.6;
+  color: rgba(250, 249, 246, 0.58);
+  max-width: 520px;
+}
+
+/* Right: Pearl Suite 760 Concierge Directory Card */
+.dossier-card {
+  background: var(--pearl);
+  color: var(--ink);
+  border-radius: 18px;
+  padding: 34px 36px 28px;
+  box-shadow: 0 26px 70px rgba(0, 0, 0, 0.24);
+}
+
+.dossier-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding-bottom: 16px;
+  margin-bottom: 20px;
+  border-bottom: 1px dashed var(--line-strong);
+}
+
+.dossier-top strong {
+  font-size: 17px;
+  letter-spacing: -0.02em;
+}
+
+.dossier-cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px 28px;
+  padding-bottom: 20px;
+  border-bottom: 1px dashed var(--line-strong);
+}
+
+.d-group-label {
+  display: block;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--bronze);
+  margin-bottom: 10px;
+}
+
+.d-line {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  font-size: 13px;
+  margin-bottom: 8px;
+  color: var(--ink);
+}
+
+.d-line:hover {
+  color: var(--bronze);
+}
+
+.d-dots {
+  flex: 1;
+  border-bottom: 1px dotted rgba(28, 31, 30, 0.24);
+  transform: translateY(-3px);
+}
+
+.d-code {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--ink-muted);
+}
+
+.dossier-bottom-note {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 16px;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 13px;
+}
+
+.dossier-bottom-note strong {
+  color: var(--bronze);
+  font-family: var(--mono);
+  font-size: 11.5px;
+  letter-spacing: 0.04em;
+}
+
+/* Slide-Over Drawer */
+.drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(28, 31, 30, 0.42);
+  backdrop-filter: blur(4px);
+  z-index: 110;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--speed);
+}
+
+.drawer-backdrop.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: min(480px, 100%);
+  height: 100vh;
+  background: var(--pure);
+  z-index: 120;
+  padding: 32px 32px 44px;
+  overflow-y: auto;
+  transform: translateX(100%);
+  transition: transform 340ms var(--ease);
+  box-shadow: -20px 0 60px rgba(28, 31, 30, 0.14);
+}
+
+.drawer.open {
+  transform: translateX(0);
+}
+
+.drawer-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 16px;
+  margin-bottom: 22px;
+  border-bottom: 1px solid var(--line);
+}
+
+.drawer-close {
+  background: var(--stone);
+  border: 1px solid var(--stone-border);
+  border-radius: 8px;
+  padding: 6px 13px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Scroll Reveal */
+.reveal {
+  opacity: 1;
+  transform: none;
+}
+
+html.js-ready .reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 640ms var(--ease), transform 640ms var(--ease);
+}
+
+html.js-ready .reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Subtle Agency Pitch Toggle */
+.pitch-note {
+  display: none;
+  margin-top: 14px;
+  padding: 11px 14px;
+  border-radius: 10px;
+  background: #FFF9EF;
+  border: 1px solid var(--champagne-border);
+  font-size: 12.5px;
+  color: #4A3820;
+}
+
+body.pitch-active .pitch-note {
+  display: block;
+}
+
+.pitch-pill {
+  position: fixed;
+  bottom: 18px;
+  left: 18px;
+  z-index: 95;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: var(--r-pill);
+  background: var(--charcoal);
+  color: var(--pearl);
+  border: 1px solid rgba(234, 219, 197, 0.35);
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: var(--shadow-soft);
+}
+
+.pitch-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #7B807D;
+}
+
+body.pitch-active .pitch-dot {
+  background: #E5B567;
+}
+
+.mobile-sticky-cta {
+  display: none;
+}
+
+@media (max-width: 1040px) {
+  .nav-minimal, .status-pill-dashed {
+    display: none;
+  }
+  .header-row {
+    grid-template-columns: 1fr auto;
+  }
+  .brand-text-stack {
+    align-items: flex-start;
+  }
+  .brand-serif-title, .brand-sub-tag {
+    padding-left: 0;
+  }
+  .menu-btn-mobile {
+    display: inline-flex;
+  }
+  .footer-split {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .container {
+    width: calc(100% - 28px);
+  }
+  .dossier-cols {
+    grid-template-columns: 1fr;
+  }
+  .dossier-card {
+    padding: 24px 22px;
+  }
+  body {
+    padding-bottom: 66px;
+  }
+  .mobile-sticky-cta {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 88;
+    display: grid;
+    grid-template-columns: 1fr 1.35fr;
+    gap: 10px;
+    padding: 10px 14px;
+    background: rgba(250, 249, 246, 0.96);
+    border-top: 1px solid var(--line);
+    backdrop-filter: blur(12px);
+  }
+  .pitch-pill {
+    bottom: 74px;
+  }
+}
+/* ==========================================================================
+   v11 SUBTLE LUXURY VISUAL EFFECTS (Zero Clutter, High-Craft Motion)
+   ========================================================================== */
+
+/* 1. Whisper-Subtle Tactile Paper Texture (Removes flat digital feel) */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  pointer-events: none;
+  opacity: 0.018;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* 2. Animated Silk Champagne Highlighter Sweep on Scroll */
+.hl-champagne {
+  position: relative;
+  background: transparent;
+  z-index: 1;
+}
+
+.hl-champagne::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 10px;
+  background: linear-gradient(120deg, #EADBC5 0%, #F3E7D5 55%, #E5D2B5 100%);
+  z-index: -1;
+  transform-origin: left center;
+  transform: scaleX(1);
+  transition: transform 780ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html.js-ready .reveal:not(.is-visible) .hl-champagne::before {
+  transform: scaleX(0.06);
+}
+
+/* 3. Silk Light-Sheen Sweep on Primary Buttons + Arrow Micro-Glide */
+.btn-charcoal,
+.btn-champagne {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-charcoal::after,
+.btn-champagne::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 65%;
+  height: 100%;
+  background: linear-gradient(110deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+  transform: skewX(-20deg);
+  transition: left 620ms var(--ease);
+  pointer-events: none;
+}
+
+.btn-charcoal:hover::after,
+.btn-champagne:hover::after {
+  left: 145%;
+}
+
+/* 4. Header Nav Underline Glide, Live Pulse Dot & 2px Champagne Scroll Bar */
+.nav-minimal a {
+  position: relative;
+  padding: 4px 0;
+}
+
+.nav-minimal a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0%;
+  height: 1.5px;
+  background: var(--bronze);
+  transition: width 280ms var(--ease);
+}
+
+.nav-minimal a:hover::after,
+.nav-minimal a.active::after {
+  width: 100%;
+}
+
+@keyframes livePulseRing {
+  0%, 100% { box-shadow: 0 0 0 2px rgba(46, 139, 87, 0.22); }
+  50% { box-shadow: 0 0 0 6px rgba(46, 139, 87, 0.04); }
+}
+
+.status-dot:not(.closed) {
+  animation: livePulseRing 2.4s ease-in-out infinite;
+}
+
+.header-progress {
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  height: 2px;
+  width: 0%;
+  background: linear-gradient(90deg, var(--bronze) 0%, #DFC8A7 60%, var(--bronze) 100%);
+  transition: width 80ms linear;
+  pointer-events: none;
+}
+
+/* 5. Reusable Cursor-Tracking Warm Champagne Spotlight on Charcoal Bands */
+.spotlight-charcoal {
+  position: relative;
+  overflow: hidden;
+  --mx: 50%;
+  --my: 40%;
+}
+
+.spotlight-charcoal::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    640px circle at var(--mx) var(--my),
+    rgba(234, 219, 197, 0.095),
+    transparent 58%
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+
+.spotlight-charcoal > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* 6. Footer Horizon Shimmer Beam & Brushed-Foil Monument Wordmark */
+.concierge-footer {
+  position: relative;
+  overflow: hidden;
+  --mx: 50%;
+  --my: 40%;
+}
+
+.concierge-footer::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(660px circle at var(--mx) var(--my), rgba(234, 219, 197, 0.10), transparent 56%),
+    radial-gradient(500px circle at 85% 15%, rgba(140, 107, 67, 0.09), transparent 60%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.concierge-footer::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -35%;
+  width: 35%;
+  height: 1.5px;
+  background: linear-gradient(90deg, transparent, var(--champagne-hl), transparent);
+  animation: horizonGlide 9s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes horizonGlide {
+  0% { left: -35%; opacity: 0; }
+  20% { opacity: 0.9; }
+  80% { opacity: 0.9; }
+  100% { left: 100%; opacity: 0; }
+}
+
+.concierge-footer > * {
+  position: relative;
+  z-index: 1;
+}
+
+@keyframes monumentFoil {
+  0%, 15% { background-position: 130% 0; }
+  85%, 100% { background-position: -40% 0; }
+}
+
+.footer-brand-monument {
+  background: linear-gradient(
+    110deg,
+    #EADBC5 0%,
+    #EADBC5 38%,
+    #FFFDF9 50%,
+    #EADBC5 62%,
+    #EADBC5 100%
+  );
+  background-size: 230% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: monumentFoil 10s ease-in-out infinite;
+  transition: letter-spacing 600ms var(--ease);
+}
+
+.footer-brand-monument:hover {
+  letter-spacing: 0.165em;
+}
+
+.dossier-card {
+  transition: transform 360ms var(--ease), box-shadow 360ms var(--ease);
+}
+
+.dossier-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 32px 80px rgba(0, 0, 0, 0.32);
+}
+
+.d-line {
+  transition: color var(--speed), transform var(--speed);
+}
+
+.d-line:hover {
+  transform: translateX(3px);
+}

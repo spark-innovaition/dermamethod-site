@@ -1,0 +1,114 @@
+/* ==========================================================================
+   4. INNER & COMPLIANCE PAGES (About, Hubs, Contact, Blog, Privacy, Terms)
+   ========================================================================== */
+
+.page-hero {
+  padding: 60px 0 52px;
+  background: var(--bg-linen);
+  border-bottom: 1px solid var(--line);
+}
+.page-hero--dark {
+  background: var(--bg-dark);
+  color: #FAF8F5;
+  border-bottom-color: var(--line-dark);
+}
+.page-hero--dark .eyebrow { color: #DFC39D; }
+.page-hero--dark p, .page-hero--dark .breadcrumbs { color: rgba(250, 248, 245, 0.8); }
+
+.page-hero h1 {
+  font-size: clamp(36px, 4.5vw, 56px);
+  line-height: 1.08;
+  margin-bottom: 16px;
+}
+.page-hero p {
+  font-size: 17px;
+  color: var(--ink-muted);
+  max-width: 680px;
+  margin: 0;
+}
+
+/* Practitioner Profiles (/about/) */
+.bio-section {
+  padding: 76px 0;
+  border-bottom: 1px solid var(--line);
+}
+.bio-grid {
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+  gap: 52px;
+  align-items: start;
+}
+.portrait-placeholder {
+  min-height: 420px;
+  background: linear-gradient(155deg, #EFEAE1 0%, #DFD7C8 100%);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+.signature-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px 20px;
+  margin-top: 20px;
+  padding-left: 18px;
+  font-size: 14px;
+  color: var(--ink-muted);
+}
+
+/* Hub Grids (/physician-services/, /esthetic-offers/, /blog/) */
+.hub-section { padding: 76px 0; }
+.hub-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+.hub-card {
+  background: var(--bg-card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.hub-card h2, .hub-card h3 { font-size: 28px; margin-bottom: 10px; }
+
+/* Contact Page Grid (/contact/) */
+.contact-page-section { padding: 76px 0; }
+.contact-page-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+}
+
+/* Legal & Policy Prose (/privacy-policy/ & /terms/) */
+.legal-section { padding: 68px 0 88px; }
+.legal-prose {
+  max-width: 780px;
+  background: var(--bg-card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 44px 48px;
+}
+.policy-meta {
+  font-size: 13px;
+  color: var(--ink-muted);
+  padding-bottom: 20px;
+  margin-bottom: 28px;
+  border-bottom: 1px solid var(--line);
+}
+.legal-prose h2 { font-size: 28px; margin: 32px 0 12px; }
+.legal-prose h2:first-of-type { margin-top: 0; }
+.legal-prose p, .legal-prose li { color: var(--ink-muted); font-size: 15px; }
+.legal-prose ul { padding-left: 20px; }
+.legal-prose li { margin-bottom: 8px; }
+
+@media (max-width: 960px) {
+  .bio-grid, .hub-grid, .contact-page-grid, .signature-list {
+    grid-template-columns: 1fr;
+  }
+  .legal-prose { padding: 28px 24px; }
+}

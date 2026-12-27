@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Complete 19-Treatment Fee Schedule | DermaMethod Skin Clinic Calgary</title>
+  <meta
+    name="description"
+    content="Complete CAD fee schedule for all 19 physician aesthetic and clinical skin treatments at DermaMethod Skin Clinic Calgary SE (Suite 760, 11012 Macleod Trail SE)."
+  />
+
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23222524'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-size='25' fill='%23EADBC5' letter-spacing='1'%3EDM%3C/text%3E%3C/svg%3E"
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="/css/global.css" />
+  <link rel="stylesheet" href="/css/home.css" />
+</head>
+<body>
+
+  <!-- Bespoke DermaMethod Pearl & Champagne Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-row">
+      <nav class="nav-minimal" aria-label="Primary">
+        <a href="/#menu">Treatments</a>
+        <a href="/#clinicians">Dr. Susan &amp; Violeta</a>
+        <a href="/treatments/" class="active">All 19 Fees</a>
+        <a href="/#suite">Suite 760</a>
+      </nav>
+
+      <a href="/" class="brand-lockup" aria-label="DermaMethod Skin Clinic Home">
+        <img
+          src="/images/brand/dermamethod-logo.png"
+          alt="DermaMethod"
+          class="brand-logo-img"
+          onerror="this.style.display='none'"
+        />
+        <span class="brand-text-stack">
+          <span class="brand-serif-title">DERMAMETHOD</span>
+          <span class="brand-sub-tag">Skin Clinic · Calgary</span>
+        </span>
+      </a>
+
+      <div class="header-right">
+        <div class="status-pill-dashed">
+          <span class="status-dot" id="headerStatusDot"></span>
+          <span id="headerStatusText">SUITE 760 · EVENINGS TIL 9:00 PM</span>
+        </div>
+        <a
+          href="https://book.squareup.com/appointments/zpwuo2y05ucfma/location/LCR4TSN1SSY5P/services"
+          target="_blank"
+          rel="noopener"
+          class="btn btn-charcoal"
+          style="padding:10px 18px; font-size:13px;"
+        >
+          Reserve visit ↗
+        </a>
+        <button type="button" class="menu-btn-mobile" id="mobileMenuBtn">Menu</button>
+      </div>
+    </div>
+
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="/#menu">Signature Treatments</a>
+      <a href="/#clinicians">Meet Dr. Susan &amp; Violeta</a>
+      <a href="/treatments/">Complete 19-Treatment Fee Schedule</a>
+      <a href="/#suite">Suite 760, Parking &amp; Hours</a>
+      <a href="/#faq">Consultation FAQ</a>
+    </div>
+    <div class="header-progress" id="headerProgress" aria-hidden="true"></div>
+  </header>
+
+  <main>
+    <section class="full-menu-hero">
+      <div class="container split-header" style="margin-bottom:0;">
+        <div>
+          <span class="sec-tag">SUITE 760 · COMPLETE CAD FEE LEDGER</span>
+          <h1 style="font-size:clamp(40px, 4.8vw, 62px);">
+            All nineteen protocols,<br />
+            <span class="hl-champagne">transparently listed.</span>
+          </h1>
+        </div>
+        <div class="split-header-right">
+          <p>
+            Select any treatment row to view clinical protocol details, regulatory disclosures, and direct Square booking.
+          </p>
+          <span class="mono" style="font-size:11.5px; color:var(--ink-muted);" id="treatmentCount">19 of 19 treatments shown</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="full-menu-body">
+      <div class="container">
+        <div class="menu-filter-bar">
+          <div class="cat-pills" style="margin-bottom:0;">
+            <button type="button" class="cat-pill is-active" data-full-cat="all">All (19)</button>
+            <button type="button" class="cat-pill" data-full-cat="physician">Dr. Mankaeva · MD (4)</button>
+            <button type="button" class="cat-pill" data-full-cat="corrective">Dermaneedling, Peels &amp; Tags (4)</button>
+            <button type="button" class="cat-pill" data-full-cat="facials">Clinical Facials (9)</button>
+            <button type="button" class="cat-pill" data-full-cat="grooming">Brows &amp; Waxing (2)</button>
+          </div>
+
+          <input
+            type="search"
+            id="treatmentSearch"
+            class="menu-search-input"
+            placeholder="Search HArmonyCa, dermaneedling, peel..."
+            aria-label="Search treatments"
+          />
+        </div>
+
+        <div class="full-ledger-list" id="fullLedgerMount"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Bespoke Suite 760 Concierge Dossier Footer (No Retail Barcode) -->
+  <footer class="concierge-footer">
+    <div class="container footer-split">
+      <div>
+        <span class="sec-tag sec-tag--dark">SOUTHCENTRE EXECUTIVE TOWER · SUITE 760</span>
+        <h2 class="footer-left-headline">
+          Beautiful skin begins<br />
+          <span class="hl-champagne">with the right method.</span>
+        </h2>
+
+        <div style="display:flex; flex-wrap:wrap; gap:12px;">
+          <a
+            href="https://book.squareup.com/appointments/zpwuo2y05ucfma/location/LCR4TSN1SSY5P/services"
+            target="_blank"
+            rel="noopener"
+            class="btn btn-champagne"
+          >
+            Reserve via Square ↗
+          </a>
+          <a href="/treatments/" class="btn btn-outline-light">
+            Full 19-service fee ledger ↗
+          </a>
+        </div>
+
+        <div class="footer-brand-monument">DERMAMETHOD</div>
+
+        <p class="footer-legal-mini">
+          © 2026 DermaMethod Skin Clinic · District Studios – Southcentre, 11012 Macleod Trail SE, Suite 760, Calgary, AB T2J 6A5.<br />
+          Physician Practice Discipline: Family Medicine (CPSA). All cosmetic medical consultations &amp; injectables are privately funded (non-AHCIP). Listed CAD fees +5% GST.
+        </p>
+      </div>
+
+      <!-- Right: Pearl Suite 760 Clinical Directory Card -->
+      <div class="dossier-card" aria-label="Suite 760 clinical directory">
+        <div class="dossier-top">
+          <strong>Suite 760 Clinical Directory</strong>
+          <span class="mono" style="font-size:11.5px; color:var(--bronze);">7TH FLOOR · WILLOW PARK</span>
+        </div>
+
+        <div class="dossier-cols">
+          <div>
+            <span class="d-group-label">Dr. Susan Mankaeva, MD</span>
+            <a href="/treatments/?cat=physician" class="d-line"><span>HArmonyCa™</span><span class="d-dots"></span><span class="d-code">$750</span></a>
+            <a href="/treatments/?cat=physician" class="d-line"><span>SKINVIVE™</span><span class="d-dots"></span><span class="d-code">$350</span></a>
+            <a href="/treatments/?cat=physician" class="d-line"><span>HA Dermal Fillers</span><span class="d-dots"></span><span class="d-code">$550+</span></a>
+            <a href="/treatments/?cat=physician" class="d-line"><span>Neuromodulator Consult</span><span class="d-dots"></span><span class="d-code">$9/u</span></a>
+
+            <span class="d-group-label" style="margin-top:18px;">Governance</span>
+            <a href="/privacy-policy/" class="d-line"><span>Alberta PIPA Policy</span><span class="d-dots"></span><span class="d-code">13.1</span></a>
+            <a href="/terms/" class="d-line"><span>Booking &amp; 5% GST</span><span class="d-dots"></span><span class="d-code">TERMS</span></a>
+          </div>
+
+          <div>
+            <span class="d-group-label">Violeta · Clinical Esthetics</span>
+            <a href="/treatments/?cat=corrective" class="d-line"><span>Dermaneedling</span><span class="d-dots"></span><span class="d-code">$300</span></a>
+            <a href="/treatments/?cat=corrective" class="d-line"><span>Scalp Dermaneedling</span><span class="d-dots"></span><span class="d-code">$350</span></a>
+            <a href="/treatments/?cat=corrective" class="d-line"><span>Stayve Spicule Peel</span><span class="d-dots"></span><span class="d-code">$160+</span></a>
+            <a href="/treatments/?cat=facials" class="d-line"><span>9 Clinical Facials</span><span class="d-dots"></span><span class="d-code">$120+</span></a>
+
+            <span class="d-group-label" style="margin-top:18px;">Arrival &amp; Desk</span>
+            <a href="tel:+15878909697" class="d-line"><span>(587) 890-9697</span><span class="d-dots"></span><span class="d-code">CALL</span></a>
+            <button type="button" data-open-inquiry="1" class="d-line" style="width:100%; background:none; border:none; padding:0; cursor:pointer; text-align:left;">
+              <span>Concierge Callback</span><span class="d-dots"></span><span class="d-code">ASK</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="dossier-bottom-note">
+          <span>Tue–Fri &amp; Sun 9 AM–9 PM · Mon &amp; Sat 10 AM–7 PM</span>
+          <strong>FREE VISITOR PARKING</strong>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile Sticky Bottom CTA -->
+  <div class="mobile-sticky-cta">
+    <a href="tel:+15878909697" class="btn btn-white" style="padding:11px 12px;">Call</a>
+    <a
+      href="https://book.squareup.com/appointments/zpwuo2y05ucfma/location/LCR4TSN1SSY5P/services"
+      target="_blank"
+      rel="noopener"
+      class="btn btn-charcoal"
+      style="padding:11px 12px;"
+    >
+      Reserve visit ↗
+    </a>
+  </div>
+
+  <!-- Slide-Over Protocol & Question Drawer -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="drawer" id="sideDrawer" aria-label="Details drawer">
+    <div class="drawer-top">
+      <span class="mono" id="drawerTitleTag" style="font-size:11px; letter-spacing:0.08em; color:var(--ink-muted);">PROTOCOL</span>
+      <button type="button" class="drawer-close" id="drawerClose">Close ✕</button>
+    </div>
+    <div id="drawerBody"></div>
+  </aside>
+
+  <!-- Agency Pitch Notes Pill -->
+  <button type="button" class="pitch-pill" id="pitchToggle">
+    <span class="pitch-dot"></span>
+    <span class="pitch-label">Pitch Notes: OFF</span>
+  </button>
+
+  <script src="/js/main.js"></script>
+</body>
+</html>
